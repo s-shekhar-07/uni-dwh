@@ -13,3 +13,4 @@ SET hive.resultset.use.unique.column.names=false;
  
 CREATE TEMPORARY MACRO make_key(s STRING)
     CAST(conv(substr(md5(s), 1, 15), 16, 10) AS BIGINT);
+SET hive.vectorized.execution.ptf.enabled=false;
