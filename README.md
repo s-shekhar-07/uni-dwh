@@ -1,5 +1,7 @@
 # University-Wide Student Academic Performance Data Warehouse
 
+[![Live Dashboard](https://img.shields.io/badge/Streamlit-Live%20Dashboard-FF4B4B?logo=streamlit&logoColor=white)](https://uni-dwh.streamlit.app)
+
 An end-to-end Apache Hive 4.2.0 data warehouse on Docker (Tez execution engine, ORC storage, ACID transactions) that consolidates student academic performance, attendance, assessment submissions, and course outcomes, paired with a five-page Streamlit analytics dashboard.
 
 ## Dashboard Preview
