@@ -1,0 +1,12 @@
+services:
+    hive:
+        image: apache/hive:4.2.0
+        container_name: hive4
+        ports:
+            - "10000:10000"
+            - "10002:10002"
+        environment:
+            SERVICE_NAME: hiveserver2
+        volumes:
+            - ./data:/data
+            - ./sql:/sql
