@@ -1,0 +1,5 @@
+attendance_band,enrollments,avg_marks,pass_rate_pct
+1: below 60%,643,43.43,60.34
+2: 60 to 74%,4455,51.49,79.39
+3: 75 to 84%,8289,58.92,91.18
+4: 85% and above,15265,68.51,97.3
