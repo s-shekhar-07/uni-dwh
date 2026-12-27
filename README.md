@@ -2,6 +2,10 @@
 
 An end-to-end Apache Hive 4.2.0 data warehouse on Docker (Tez execution engine, ORC storage, ACID transactions) that consolidates student academic performance, attendance, assessment submissions, and course outcomes, paired with a five-page Streamlit analytics dashboard.
 
+## Dashboard Preview
+
+![University DWH Executive Overview Dashboard](docs/diagrams/dashboard_overview.png)
+
 ## Architecture
 
 ```text
@@ -14,8 +18,12 @@ landing (CSV) -> uni_raw (external, STRING) -> uni_stg (clean, typed) -> uni_dwh
 - **Marts (`uni_mart`):** Five pre-aggregated analytical tables exported to `exports/*.csv` for BI consumption.
 
 ### Star Schema Diagrams
-- Core academic star schema: `docs/diagrams/core_star_schema.png`
-- Supporting fact tables: `docs/diagrams/other_facts_schema.png`
+
+#### Core Academic Star Schema
+![Core Star Schema](docs/diagrams/core_star_schema.png)
+
+#### Supporting Fact Tables
+![Supporting Fact Tables](docs/diagrams/other_facts_schema.png)
 
 ## Quick Start
 
