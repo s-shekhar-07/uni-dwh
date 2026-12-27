@@ -5,3 +5,8 @@ __pycache__/
 *.pyc
 .DS_Store
 .env
+
+# Streamlit local symlinks
+.agents/
+# Local Hive query output captures
+docs/*_output.txt

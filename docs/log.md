@@ -5,3 +5,9 @@
 - Step 7: added star schema diagrams and ADR 001
 - Step 8: started apache/hive:4.2.0 (hive4); updated scripts/hq.sh to bypass Beeline JLine -i/-f crash via -e
 - Step 9: verified Hive 4.2.0, make_key macro, and ORC table round-trip
+- Pipeline fixes: enabled Hive ACID session settings (DbTxnManager) and routed run_pipeline.sh, export_marts.sh, and hq_shell.sh through hq.sh / Java 21 flags
+- Counter limit fix: raised mapreduce.job.counters.max and tez.counters.max to 5000 in mapred-site.xml and tez-site.xml inside hive4 to resolve 34_load_facts.hql counter overflow (121 > 120)
+- Full pipeline runs: executed 2025-06-30 and 2025-12-31 snapshots; verified 8/8 ERROR DQ checks passed on both runs and SCD Type 2 history in uni_dwh.dim_student (1501 current, 206 historical rows)
+- Mart exports & dictionary: exported all 5 mart CSVs to exports/ and generated docs/data_dictionary.md via scripts/gen_dictionary.sh
+- Analytics & benchmarks: disabled hive.vectorized.execution.ptf.enabled for Hive 4.2.0 LAG window bug; verified 60_queries.hql and 70_benchmarks.hql (CBO + vectorized Map/Reduce) completed cleanly
+- Dashboard & docs (Step 53): verified all 5 pages of dashboards/app.py on Streamlit, ignored local .agents/ symlink, and finalized README.md
