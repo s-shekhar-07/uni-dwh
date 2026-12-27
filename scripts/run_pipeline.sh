@@ -5,9 +5,7 @@ LOAD_DATE=${1:?usage: run_pipeline.sh YYYY-MM-DD}
 SALT=${SALT:-change-me-salt}
 RUN_ID=$(date +%Y%m%d%H%M%S)
 JDBC="jdbc:hive2://localhost:10000/default"
-BL="docker exec -i hive4 beeline -u $JDBC -n hive --silent=true \
-    -i /sql/00_setup/01_session_settings.hql \
-    --hivevar load_date=$LOAD_DATE --hivevar run_id=$RUN_ID --hivevar salt=$SALT"
+BL="$(cd "$(dirname "$0")" && pwd)/hq.sh --hivevar load_date=$LOAD_DATE --hivevar run_id=$RUN_ID --hivevar salt=$SALT"
  
 run(){
     local f=$1
